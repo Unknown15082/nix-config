@@ -27,6 +27,7 @@
             bluetooth
             catppuccin
             keyd
+            opentabletdriver
 
             sddm
             sddmTheme
