@@ -12,6 +12,10 @@
             inputs.asus-numberpad-driver.nixosModules.default
         ];
 
+        nixpkgs.overlays = [
+            inputs.asus-numberpad-driver.overlays.default
+        ];
+
         services.asus-numberpad-driver = {
             enable = true;
             layout = "up5401ea";
