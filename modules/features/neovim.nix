@@ -14,4 +14,14 @@
             inputs.nixvim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
     };
+
+    flake.modules.homeManager.neovimSimple = { pkgs, ... }: {
+        imports = [
+            self.modules.homeManager.neovimGeneralSettings
+        ];
+
+        home.packages = [
+            pkgs.neovim
+        ];
+    };
 }

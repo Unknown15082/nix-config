@@ -37,4 +37,10 @@
             zoom
         ];
     };
+
+    flake.modules.nixos.presets-server = {
+        imports = with self.modules.nixos; [
+            presets-base
+        ];
+    };
 }

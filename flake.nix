@@ -41,6 +41,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        deploy-rs = {
+            url = "github:serokell/deploy-rs";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         #--- SECRETS ---#
         secrets = {
             url = "git+ssh://git@github.com/Unknown15082/nix-secrets.git?shallow=1";
