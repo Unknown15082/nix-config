@@ -10,7 +10,7 @@
             programs.rofi = {
                 enable = true;
                 # TODO: Use central settings value for terminal detection
-                terminal = lib.getExe pkgs.ghostty;
+                settings.terminal = lib.getExe pkgs.ghostty;
 
                 theme =
                     let

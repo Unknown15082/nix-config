@@ -16,7 +16,7 @@
             inputs.asus-numberpad-driver.overlays.default
         ];
 
-        services.asus-numberpad-driver = {
+        hardware.asus-numberpad-driver = {
             enable = true;
             layout = "up5401ea";
 

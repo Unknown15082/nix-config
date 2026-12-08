@@ -10,7 +10,6 @@
             alsa.support32Bit = true;
             wireplumber.enable = true;
             pulse.enable = true;
-            jack.enable = true;
 
             lowLatency = {
                 enable = true;
