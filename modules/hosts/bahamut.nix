@@ -97,6 +97,7 @@
         imports = with self.modules.homeManager; [
             desktopUser
             nixvim
+            deployCli
         ];
     };
 

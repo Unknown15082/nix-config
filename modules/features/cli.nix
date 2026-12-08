@@ -1,4 +1,4 @@
-{ ... }: {
+{ inputs, ... }: {
     flake.modules.homeManager.modernUnix = { config, pkgs, ... }: {
         home.packages = with pkgs; [
             fastfetch
@@ -60,5 +60,11 @@
             silent = true;
             nix-direnv.enable = true;
         };
+    };
+
+    flake.modules.homeManager.deployCli = { system, ... }: {
+        home.packages = [
+            inputs.deploy-rs.packages.${system}.default
+        ];
     };
 }
