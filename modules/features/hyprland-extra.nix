@@ -73,8 +73,7 @@
                 wallpaper = [
                     {
                         monitor = "";
-                        path = "${self}/assets/wallpapers";
-                        timeout = 600;
+                        path = "${self}/assets/wallpapers/wallhaven_white_mountain.png";
                     }
                 ];
             };
