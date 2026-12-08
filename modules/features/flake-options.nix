@@ -11,6 +11,12 @@
             default = { };
             description = "deploy-rs nodes";
         };
+
+        lib = lib.mkOption {
+            type = lib.types.lazyAttrsOf lib.types.raw;
+            default = { };
+            description = "Helper library functions";
+        };
     };
 
     config.perSystem = { system, ... }: {
