@@ -12,14 +12,15 @@
         environment.systemPackages = [
             pkgs.protonup-qt
             (pkgs.appimage-run.override {
-                extraPkgs = pkgs: with pkgs; [
-                    libxcrypt-legacy
-                    libffi
-                    libyaml
-                    openssl
-                    zlib
-                    wayland
-                ];
+                extraPkgs =
+                    pkgs: with pkgs; [
+                        libxcrypt-legacy
+                        libffi
+                        libyaml
+                        openssl
+                        zlib
+                        wayland
+                    ];
             })
         ];
     };

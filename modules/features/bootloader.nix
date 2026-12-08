@@ -48,7 +48,7 @@
         imports = [
             self.modules.nixos.limineMemtest
         ];
-        
+
         boot.loader.limine = {
             enable = true;
 
@@ -77,23 +77,27 @@
 
     flake.modules.nixos.limineWindows = { lib, config, ... }: {
         options.settings.limine = {
-            windows = with lib; mkOption {
-                type = types.str;
-                description = ''
-                    The PARTUUID of the ESP partition for Windows.
-                    Obtained from: sudo blkid
-                '';
-            };
+            windows =
+                with lib;
+                mkOption {
+                    type = types.str;
+                    description = ''
+                        The PARTUUID of the ESP partition for Windows.
+                        Obtained from: sudo blkid
+                    '';
+                };
         };
 
-        config = let
-            cfg = config.settings.limine;
-        in {
-            boot.loader.limine.extraEntries = ''
-                /Windows
-                    protocol: efi
-                    path: uuid(${cfg.windows}):/EFI/Microsoft/Boot/bootmgfw.efi
-            '';
-        };
+        config =
+            let
+                cfg = config.settings.limine;
+            in
+            {
+                boot.loader.limine.extraEntries = ''
+                    /Windows
+                        protocol: efi
+                        path: uuid(${cfg.windows}):/EFI/Microsoft/Boot/bootmgfw.efi
+                '';
+            };
     };
 }
