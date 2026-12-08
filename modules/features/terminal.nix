@@ -43,4 +43,12 @@
 
         catppuccin.ghostty.enable = true;
     };
+
+    flake.modules.nixos.terminfo = { pkgs, ... }: {
+        environment.systemPackages = [
+            pkgs.alacritty.terminfo
+            pkgs.ghostty.terminfo
+            pkgs.kitty.terminfo
+        ];
+    };
 }

@@ -44,6 +44,10 @@
             };
     };
 
+    flake.modules.nixos.bootloaderFastTimeout = {
+        boot.loader.timeout = self.lib.mkModified 3;
+    };
+
     flake.modules.nixos.limine = {
         imports = [
             self.modules.nixos.limineMemtest

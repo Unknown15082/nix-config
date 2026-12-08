@@ -41,6 +41,15 @@
     flake.modules.nixos.presets-server = {
         imports = with self.modules.nixos; [
             presets-base
+
+            bootloaderFastTimeout
+            opensshDisablePassword
+            nixGC
+
+            terminfo
         ];
+
+        boot.tmp.cleanOnBoot = true;
+        zramSwap.enable = true;
     };
 }

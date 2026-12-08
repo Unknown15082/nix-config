@@ -22,4 +22,18 @@
     flake.modules.nixos.waydroid = {
         virtualisation.waydroid.enable = true;
     };
+
+    flake.modules.nixos.podman = { pkgs, ... }: {
+        environment.systemPackages = [
+            pkgs.dive
+            pkgs.podman-tui
+            pkgs.podman-compose
+        ];
+
+        virtualisation.podman = {
+            enable = true;
+            docketCompat = true;
+            defaultNetwork.settings.dns_enabled = true;
+        };
+    };
 }

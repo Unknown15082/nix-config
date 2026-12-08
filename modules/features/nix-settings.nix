@@ -97,4 +97,12 @@
             flake = "${config.home.homeDirectory}/nix-config/";
         };
     };
+
+    flake.modules.nixos.nixGC = {
+        nix.gc = {
+            automatic = true;
+            dates = "weekly";
+            options = "--delete-older-than 7d";
+        };
+    };
 }
