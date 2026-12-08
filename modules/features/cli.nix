@@ -62,9 +62,9 @@
         };
     };
 
-    flake.modules.homeManager.deployCli = { system, ... }: {
+    flake.modules.homeManager.deployCli = { pkgs, ... }: {
         home.packages = [
-            inputs.deploy-rs.packages.${system}.default
+            inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
     };
 }
