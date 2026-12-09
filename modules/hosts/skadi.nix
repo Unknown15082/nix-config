@@ -10,7 +10,7 @@
             "usb_storage"
             "sd_mod"
         ];
-        boot.initrd.kernelModules = [ ];
+        boot.initrd.kernelModules = [ "amdgpu" ];
         boot.kernelModules = [ "kvm-amd" ];
         boot.extraModulePackages = [ ];
 
@@ -22,7 +22,7 @@
             device = "/dev/disk/by-label/NIXOS";
             fsType = "btrfs";
             options = [
-                "subvol=root"
+                "subvol=@"
                 "compress=zstd"
                 "space_cache=v2"
                 "ssd"
@@ -33,7 +33,7 @@
             device = "/dev/disk/by-label/NIXOS";
             fsType = "btrfs";
             options = [
-                "subvol=home"
+                "subvol=@home"
                 "compress=zstd"
                 "space_cache=v2"
                 "ssd"
@@ -44,7 +44,7 @@
             device = "/dev/disk/by-label/NIXOS";
             fsType = "btrfs";
             options = [
-                "subvol=nix"
+                "subvol=@nix"
                 "compress=zstd"
                 "noatime"
                 "space_cache=v2"
