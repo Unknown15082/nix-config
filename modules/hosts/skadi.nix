@@ -73,6 +73,8 @@
             presets-games
             games-steam
             protonvpn
+
+            systemdBootConsoleModeKeep
         ];
 
         home-manager.sharedModules = [

@@ -48,6 +48,10 @@
         boot.loader.timeout = self.lib.mkModified 3;
     };
 
+    flake.modules.nixos.systemdBootConsoleModeKeep = {
+        boot.loader.systemd-boot.consoleMode = self.lib.mkModified "keep";
+    };
+
     flake.modules.nixos.limine = {
         imports = [
             self.modules.nixos.limineMemtest
