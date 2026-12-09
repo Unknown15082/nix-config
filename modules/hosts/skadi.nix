@@ -18,6 +18,8 @@
         hardware.enableRedistributableFirmware = true;
         hardware.cpu.amd.updateMicrocode = config.hardware.enableRedistributableFirmware;
 
+        settings.systemd-boot.windows = "HD0b";
+
         fileSystems."/" = {
             device = "/dev/disk/by-label/NIXOS";
             fsType = "btrfs";
