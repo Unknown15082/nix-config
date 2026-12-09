@@ -88,6 +88,8 @@
             desktopUser
             nixvim
             deployCli
+
+            homeMonitors
         ];
     };
 
