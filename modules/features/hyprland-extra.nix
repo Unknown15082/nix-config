@@ -47,16 +47,16 @@
 
                     listener = [
                         {
-                            timeout = 150;
-                            on-timeout = "${brightnessctl} -s set 10";
+                            timeout = 600;
+                            on-timeout = "${brightnessctl} -s set 30";
                             on-resume = "${brightnessctl} -r";
                         }
                         {
-                            timeout = 300;
+                            timeout = 900;
                             on-timeout = "loginctl lock-session";
                         }
                         {
-                            timeout = 330;
+                            timeout = 930;
                             on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'";
                             on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })' && ${brightnessctl} -r";
                         }
