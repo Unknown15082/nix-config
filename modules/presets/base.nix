@@ -31,8 +31,6 @@
             sddm
             sddmTheme
 
-            protonvpn
-
             zoom
         ];
     };

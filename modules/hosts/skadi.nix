@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
     flake.modules.nixos.skadiHardware = { config, ... }: {
-        imports = [];
+        imports = [ ];
 
         boot.initrd.availableKernelModules = [
             "nvme"
@@ -10,9 +10,9 @@
             "usb_storage"
             "sd_mod"
         ];
-        boot.initrd.kernelModules = [];
+        boot.initrd.kernelModules = [ ];
         boot.kernelModules = [ "kvm-amd" ];
-        boot.extraModulePackages = [];
+        boot.extraModulePackages = [ ];
 
         nixpkgs.hostPlatform = "x86_64-linux";
         hardware.enableRedistributableFirmware = true;
@@ -61,7 +61,7 @@
             ];
         };
 
-        swapDevices = [];
+        swapDevices = [ ];
     };
 
     flake.modules.nixos.skadi = {
@@ -72,6 +72,7 @@
 
             presets-games
             games-steam
+            protonvpn
         ];
 
         home-manager.sharedModules = [

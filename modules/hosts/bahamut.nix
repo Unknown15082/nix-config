@@ -81,6 +81,7 @@
             presets-games
             games-steam
             games-osu
+            protonvpn
         ];
 
         home-manager.sharedModules = [
