@@ -1084,10 +1084,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796914308,
-        "narHash": "sha256-aklkQ/Vd3zzSAYy3W6OJHm+kez6BoUznUU7fvkRi1T4=",
+        "lastModified": 1796915770,
+        "narHash": "sha256-iK53LIqPZA+M2LVNdBmwrXN1UhOitgsopOPYpMa5Mlg=",
         "ref": "refs/heads/dendritic",
-        "rev": "c2edec43dd9654bbef1a020ba9b5a5a44a400e84",
+        "rev": "42cf8c59591bf20057ce296eb07fc3b32681a104",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/Unknown15082/nix-secrets.git"
