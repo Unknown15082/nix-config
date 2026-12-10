@@ -57,16 +57,19 @@
             self.modules.nixos.limineMemtest
         ];
 
-        boot.loader.efi.canTouchEfiVariables = true;
+        boot.loader = {
+            efi.canTouchEfiVariables = true;
+            timeout = 60;
 
-        boot.loader.limine = {
-            enable = true;
+            limine = {
+                enable = true;
 
-            maxGenerations = 10;
+                maxGenerations = 10;
 
-            resolution = "1920x1080";
-            style = {
-                interface.resolution = "1920x1080";
+                resolution = "1920x1080";
+                style = {
+                    interface.resolution = "1920x1080";
+                };
             };
         };
     };
