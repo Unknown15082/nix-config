@@ -31,6 +31,9 @@
             presets-server
             user-root
             limine
+
+            caddy
+            caddyTestHost
         ];
 
         home-manager.sharedModules = [
@@ -39,6 +42,8 @@
 
         networking.hostName = "scylla";
         system.stateVersion = "25.05";
+
+        settings.homelab.domain = "huytran.me";
     };
 
     flake.modules.homeManager.scylla = {
