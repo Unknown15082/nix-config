@@ -34,7 +34,7 @@
         }:
         {
             age.secrets.protonvpn = {
-                file = "${inputs.secrets}/proton.age";
+                file = inputs.secrets + "/proton.age";
                 mode = "770";
                 group = "networkmanager";
             };

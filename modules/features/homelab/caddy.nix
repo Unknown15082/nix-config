@@ -36,7 +36,7 @@
 
             config = {
                 age.secrets.cloudflare = {
-                    file = "${inputs.secrets}/cloudflare.age";
+                    file = inputs.secrets + "/cloudflare.age";
                     mode = "400";
                     owner = config.services.caddy.user;
                     group = config.services.caddy.group;
