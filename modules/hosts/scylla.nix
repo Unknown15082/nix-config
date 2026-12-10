@@ -34,6 +34,7 @@
 
             caddy
             caddyTestHost
+            caddyAuthHost
             pocket-id
             tinyauth
         ];

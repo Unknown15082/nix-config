@@ -71,4 +71,11 @@
             respond "Hello World!~"
         '';
     };
+
+    flake.modules.nixos.caddyAuthHost = { config, ... }: {
+        services.caddy.virtualHosts."secret-hello.${config.settings.homelab.domain}".extraConfig = ''
+            import forwardauth
+            respond "Hello!!!~"
+        '';
+    };
 }
