@@ -34,6 +34,7 @@
 
             caddy
             caddyTestHost
+            pocket-id
         ];
 
         home-manager.sharedModules = [
