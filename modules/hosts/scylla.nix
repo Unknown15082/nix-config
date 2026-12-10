@@ -35,6 +35,7 @@
             caddy
             caddyTestHost
             pocket-id
+            tinyauth
         ];
 
         home-manager.sharedModules = [
