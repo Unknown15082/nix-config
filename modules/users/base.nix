@@ -17,6 +17,7 @@
             imeJapanese
             imeVietnamese
             clipboard
+            defaultDarkMode
 
             ghostty
             discord
