@@ -44,10 +44,6 @@
             };
     };
 
-    flake.modules.nixos.bootloaderFastTimeout = {
-        boot.loader.timeout = self.lib.mkModified 3;
-    };
-
     flake.modules.nixos.systemdBootConsoleModeKeep = {
         boot.loader.systemd-boot.consoleMode = self.lib.mkModified "keep";
     };
