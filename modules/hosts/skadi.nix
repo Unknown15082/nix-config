@@ -2,6 +2,7 @@
     flake.modules.nixos.skadiHardware = { config, ... }: {
         imports = [
             self.modules.nixos.limineWindows
+            self.modules.nixos.limineSecureBoot
         ];
 
         boot.initrd.availableKernelModules = [
@@ -20,7 +21,6 @@
         hardware.enableRedistributableFirmware = true;
         hardware.cpu.amd.updateMicrocode = config.hardware.enableRedistributableFirmware;
 
-        # settings.systemd-boot.windows = "HD0b";
         settings.limine.windows = "bfd06a3e-735f-43df-8bc2-5e2ff327f37e";
 
         fileSystems."/" = {
@@ -79,8 +79,6 @@
             presets-games
             games-steam
             protonvpn
-
-            systemdBootConsoleModeKeep
         ];
 
         home-manager.sharedModules = [

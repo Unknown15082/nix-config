@@ -113,4 +113,11 @@
                 '';
             };
     };
+
+    flake.modules.nixos.limineSecureBoot = {
+        boot.loader.limine = {
+            secureBoot.enable = true;
+            secureBoot.autoEnrollKeys.enable = true;
+        };
+    };
 }
