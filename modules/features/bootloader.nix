@@ -120,4 +120,13 @@
             secureBoot.autoEnrollKeys.enable = true;
         };
     };
+
+    flake.modules.nixos.limineServerSetup = {
+        boot.loader.efi.canTouchEfiVariables = self.lib.mkModified false;
+        boot.loader.limine = {
+            efiSupport = self.lib.mkModified false;
+            biosSupport = self.lib.mkModified true;
+            biosDevice = self.lib.mkModified "/dev/sda";
+        };
+    };
 }

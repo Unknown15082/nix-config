@@ -39,6 +39,7 @@
             presets-base
 
             bootloaderFastTimeout
+            limineServerSetup
             opensshDisablePassword
             nixGC
 
