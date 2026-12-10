@@ -18,6 +18,7 @@
         services.openssh = {
             settings.PasswordAuthentication = false;
             settings.KbdInteractiveAuthentication = false;
+            settings.PermitRootLogin = "prohibit-password";
         };
     };
 }
