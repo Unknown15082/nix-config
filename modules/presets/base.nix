@@ -11,6 +11,7 @@
             timezone
             allFonts
             iconTheme
+            catppuccin
             fish
         ];
     };
@@ -23,7 +24,6 @@
 
             audio
             bluetooth
-            catppuccin
             keyd
             opentabletdriver
 
