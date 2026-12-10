@@ -62,9 +62,9 @@
 
             maxGenerations = 10;
 
-            resolution = "2880x1800";
+            resolution = "1920x1080";
             style = {
-                interface.resolution = "2880x1800";
+                interface.resolution = "1920x1080";
             };
         };
     };

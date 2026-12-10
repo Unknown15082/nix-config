@@ -1,6 +1,8 @@
 { self, inputs, ... }: {
     flake.modules.nixos.skadiHardware = { config, ... }: {
-        imports = [ ];
+        imports = [
+            self.modules.nixos.limineWindows
+        ];
 
         boot.initrd.availableKernelModules = [
             "nvme"
@@ -18,7 +20,8 @@
         hardware.enableRedistributableFirmware = true;
         hardware.cpu.amd.updateMicrocode = config.hardware.enableRedistributableFirmware;
 
-        settings.systemd-boot.windows = "HD0b";
+        # settings.systemd-boot.windows = "HD0b";
+        settings.limine.windows = "bfd06a3e-735f-43df-8bc2-5e2ff327f37e";
 
         fileSystems."/" = {
             device = "/dev/disk/by-label/NIXOS";
