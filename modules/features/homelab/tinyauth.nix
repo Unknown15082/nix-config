@@ -1,5 +1,6 @@
 { self, inputs, ... }: {
-    flake.modules.nixos.tinyauth = { config, ... }:
+    flake.modules.nixos.tinyauth =
+        { config, ... }:
         let
             pocketid = config.services.pocket-id.settings.APP_URL;
         in

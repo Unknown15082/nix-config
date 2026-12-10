@@ -1,37 +1,63 @@
 { self, inputs, ... }: {
-    flake.modules.nixos.caddy = { lib, config, pkgs, ... }:
+    flake.modules.nixos.caddy =
+        {
+            lib,
+            config,
+            pkgs,
+            ...
+        }:
         let
             inherit (lib) mkOption types;
             cfg = config.settings.homelab;
 
-            vhostType = types.submodule ({ name, ... }: {
-                options = {
-                    host = mkOption { type = types.str; default = "${name}.${cfg.domain}"; };
-                    port = mkOption { type = types.port; };
-                    access = mkOption { type = types.enum [ "public" "app" "forwardauth" ]; };
-                    bypass = mkOption { type = types.listOf types.str; default = []; };
-                };
-            });
+            vhostType = types.submodule (
+                { name, ... }: {
+                    options = {
+                        host = mkOption {
+                            type = types.str;
+                            default = "${name}.${cfg.domain}";
+                        };
+                        port = mkOption { type = types.port; };
+                        access = mkOption {
+                            type = types.enum [
+                                "public"
+                                "app"
+                                "forwardauth"
+                            ];
+                        };
+                        bypass = mkOption {
+                            type = types.listOf types.str;
+                            default = [ ];
+                        };
+                    };
+                }
+            );
 
             rproxy = v: "reverse_proxy 127.0.0.1:${toString v.port}";
-            mkSite = v: lib.concatStringsSep "\n" [
-                (lib.optionalString (v.bypass != []) ''
-                    @bypass path ${lib.concatStringsSep " " v.bypass}
-                    handle @bypass {
-                        ${rproxy v}
-                    }
-                '')
-                ''
-                    handle {
-                        ${lib.optionalString (v.access == "forwardauth") "import forwardauth"}
-                        ${rproxy v}
-                    }
-                ''
-            ];
-        in {
+            mkSite =
+                v:
+                lib.concatStringsSep "\n" [
+                    (lib.optionalString (v.bypass != [ ]) ''
+                        @bypass path ${lib.concatStringsSep " " v.bypass}
+                        handle @bypass {
+                            ${rproxy v}
+                        }
+                    '')
+                    ''
+                        handle {
+                            ${lib.optionalString (v.access == "forwardauth") "import forwardauth"}
+                            ${rproxy v}
+                        }
+                    ''
+                ];
+        in
+        {
             options.settings.homelab = {
                 domain = mkOption { type = types.str; };
-                vhosts = mkOption { type = types.attrsOf vhostType; default = {}; };
+                vhosts = mkOption {
+                    type = types.attrsOf vhostType;
+                    default = { };
+                };
             };
 
             config = {
@@ -60,8 +86,10 @@
                             }
                         }
                     '';
-                    virtualHosts = { "*.${cfg.domain}".extraConfig = "abort"; }
-                        // lib.mapAttrs' (_: v: lib.nameValuePair v.host { extraConfig = mkSite v; }) cfg.vhosts;
+                    virtualHosts = {
+                        "*.${cfg.domain}".extraConfig = "abort";
+                    }
+                    // lib.mapAttrs' (_: v: lib.nameValuePair v.host { extraConfig = mkSite v; }) cfg.vhosts;
                 };
             };
         };
