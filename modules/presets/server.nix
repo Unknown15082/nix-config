@@ -6,8 +6,9 @@
             limineServerSetup
             opensshDisablePassword
             nixGC
-            bbr
 
+            firewall
+            bbr
             terminfo
         ];
 
