@@ -7,6 +7,7 @@
 
             audio
             bluetooth
+            networkManager
             keyd
             opentabletdriver
 
