@@ -420,6 +420,20 @@
                     }
                 ];
 
+                #--- DISPATCH RULES ---#
+                on = {
+                    _args = [
+                        "window.title"
+                        (lib.generators.mkLuaInline ''
+                            function(w)
+                                if w ~= nil and w.title == "Extension: (Bitwarden Password Manager) - Bitwarden — Mozilla Firefox" then
+                                    hl.dispatch(hl.dsp.window.float({ action = "set" }))
+                                end
+                            end
+                        '')
+                    ];
+                };
+
                 #--- ENVIRONMENT VARIABLES ---#
                 env = [
                     {
