@@ -2,7 +2,6 @@
     flake.modules.nixos.presets-base = {
         imports = with self.modules.nixos; [
             kernel
-            systemd-boot
             networkManager
             openssh
             agenix

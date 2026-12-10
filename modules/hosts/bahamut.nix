@@ -78,6 +78,7 @@
             presets-desktop
             user-unknown
 
+            systemd-boot
             presets-games
             games-steam
             games-osu

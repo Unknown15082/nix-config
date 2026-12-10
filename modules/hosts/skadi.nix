@@ -72,6 +72,7 @@
             presets-desktop
             user-unknown
 
+            limine
             presets-games
             games-steam
             protonvpn

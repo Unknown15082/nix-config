@@ -25,6 +25,7 @@
             scyllaHardware
             presets-server
             user-root
+            systemd-boot
         ];
 
         home-manager.sharedModules = [
