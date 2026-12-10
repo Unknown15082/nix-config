@@ -46,6 +46,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        disko = {
+            url = "github:nix-community/disko/latest";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         #--- SECRETS ---#
         secrets = {
             url = "git+ssh://git@github.com/Unknown15082/nix-secrets.git?shallow=1";
