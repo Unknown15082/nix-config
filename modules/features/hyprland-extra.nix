@@ -94,6 +94,15 @@
         };
     };
 
+    flake.modules.homeManager.darkWallpaper = {
+        services.hyprpaper.settings.wallpaper = self.lib.mkModified [
+            {
+                monitor = "";
+                path = "${self}/assets/wallpapers/wallhaven_dark_mountains.png";
+            }
+        ];
+    };
+
     flake.modules.homeManager.mako = {
         services.mako = {
             enable = true;

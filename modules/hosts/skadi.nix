@@ -94,6 +94,7 @@
             deployCli
 
             homeMonitors
+            darkWallpaper
         ];
     };
 
