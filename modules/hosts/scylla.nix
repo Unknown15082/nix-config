@@ -16,7 +16,12 @@
         boot.kernelModules = [ ];
         boot.extraModulePackages = [ ];
 
-        networking.useDHCP = lib.mkForce true;
+        networking.useDHCP = true;
+        networking.interfaces.enp1s0.ipv6.addresses = [
+            { address = "2a01:4f8:c014:f17d::1"; prefixLength = 64; }
+        ];
+        networking.defaultGateway6 = { address = "fe80::1"; interface = "enp1s0"; };
+
         nixpkgs.hostPlatform = "x86_64-linux";
     };
 
