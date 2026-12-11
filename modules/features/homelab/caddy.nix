@@ -33,6 +33,13 @@
                 }
             );
 
+            accessLog = ''
+                output file /var/log/caddy/access.log {
+                    mode 0640
+                }
+                format json
+            '';
+
             rproxy = v: "reverse_proxy 127.0.0.1:${toString v.port}";
             mkSite =
                 v:
@@ -87,9 +94,18 @@
                         }
                     '';
                     virtualHosts = {
-                        "*.${cfg.domain}".extraConfig = "abort";
+                        "*.${cfg.domain}" = {
+                            extraConfig = "abort";
+                            logFormat = accessLog;
+                        };
                     }
-                    // lib.mapAttrs' (_: v: lib.nameValuePair v.host { extraConfig = mkSite v; }) cfg.vhosts;
+                    // lib.mapAttrs' (
+                        _: v:
+                        lib.nameValuePair v.host {
+                            extraConfig = mkSite v;
+                            logFormat = accessLog;
+                        }
+                    ) cfg.vhosts;
                 };
             };
         };
