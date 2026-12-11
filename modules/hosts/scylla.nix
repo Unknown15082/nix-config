@@ -49,6 +49,7 @@
             caddyAuthHost
             pocket-id
             tinyauth
+            crowdsec
         ];
 
         home-manager.sharedModules = [
