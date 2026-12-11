@@ -16,11 +16,6 @@
             ];
 
             settings = {
-                config.api.server = {
-                    enable = true;
-                    listen_uri = "127.0.0.1:7001";
-                };
-
                 acquisitions = [
                     {
                         source = "journalctl";
@@ -28,6 +23,21 @@
                         labels.type = "syslog";
                     }
                 ];
+
+                config.api =
+                    let
+                        datadir = config.services.crowdsec.settings.config.config_paths.data_dir;
+                    in
+                    {
+                        server = {
+                            enable = true;
+                            listen_uri = "127.0.0.1:7001";
+                        };
+
+                        client.credentials_path = "${datadir}/local_api_credentials.yaml";
+                        server.online_client.credentials_path = "${datadir}/online_api_credentials.yaml";
+                    };
+
             };
         };
 
