@@ -50,6 +50,7 @@
             pocket-id
             tinyauth
             crowdsec
+            silverbullet
         ];
 
         home-manager.sharedModules = [
