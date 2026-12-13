@@ -55,6 +55,7 @@
             silverbullet
             forgejo
             paperless
+            beszel
         ];
 
         home-manager.sharedModules = [
