@@ -9,6 +9,10 @@
         settings.homelab.vhosts.notes = {
             port = config.services.silverbullet.listenPort;
             access = "forwardauth";
+            bypass = [
+                "/service_worker.js"
+                "/.client/*"
+            ];
         };
     };
 }
