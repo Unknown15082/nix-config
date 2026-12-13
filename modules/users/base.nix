@@ -24,6 +24,7 @@
             spotifyPlayer
             playerctl
             firefox
+            mailClient
         ];
     };
 }
