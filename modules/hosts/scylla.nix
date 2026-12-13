@@ -54,6 +54,7 @@
             crowdsec
             silverbullet
             forgejo
+            paperless
         ];
 
         home-manager.sharedModules = [
