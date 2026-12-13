@@ -1,5 +1,9 @@
-{ inputs, ... }: {
+{ self, inputs, ... }: {
     flake.modules.nixos.paperless = { config, ... }: {
+        imports = [
+            self.modules.nixos.gotenbergV8
+        ];
+
         age.secrets.paperless = {
             file = inputs.secrets + "/paperless.age";
             mode = "400";
@@ -45,5 +49,11 @@
             port = config.services.paperless.port;
             access = "app";
         };
+    };
+
+    # Paperless currently only supports v8 gotenberg
+    flake.modules.nixos.gotenbergV8 = { pkgs, ... }: {
+        services.gotenberg.package = (pkgs.callPackage ../pkgs/_gotenberg.nix {}).overrideAttrs { doCheck = false; };
+        services.gotenberg.libreoffice.package = pkgs.libreoffice;
     };
 }
