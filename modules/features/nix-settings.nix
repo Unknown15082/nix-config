@@ -2,6 +2,7 @@
     flake.modules.nixos.nixSettings = {
         imports = [
             self.modules.nixos.binaryCaches
+            self.modules.nixos.nixpkgsStable
         ];
 
         nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];

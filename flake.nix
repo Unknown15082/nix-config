@@ -12,6 +12,7 @@
         };
 
         #--- EXTRA INPUTS ---#
+        nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
         hyprland.url = "github:hyprwm/Hyprland";
         catppuccin.url = "github:catppuccin/nix";
         nixvim-config.url = "github:Unknown15082/nixvim-config";
