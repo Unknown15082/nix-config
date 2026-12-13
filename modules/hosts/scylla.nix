@@ -8,6 +8,7 @@
     flake.modules.nixos.scyllaHardware = { config, ... }: {
         imports = [
             self.modules.nixos.scyllaDisko
+            self.modules.nixos.scyllaMediaStorage
         ];
 
         boot.initrd.availableKernelModules = [
@@ -127,4 +128,32 @@
         };
     };
 
+    flake.modules.nixos.scyllaMediaStorage = { config, pkgs, ... }: {
+        age.secrets.storagebox-media = {
+            file = inputs.secrets + "/storagebox-media.age";
+        };
+
+        environment.systemPackages = [ pkgs.cifs-utils ];
+
+        fileSystems."/mnt/media" = {
+            device = "//u749009-sub1.your-storagebox.de/u749009-sub1";
+            fsType = "cifs";
+            options = [
+                "credentials=${config.age.secrets.storagebox-media.path}"
+                "seal"
+                "iocharset=utf8"
+                "uid=0"
+                "gid=${toString config.users.groups.media.gid}"
+                "file_mode=0664"
+                "dir_mode=0775"
+                "x-systemd.automount"
+                "noauto"
+                "x-systemd.mount-timeout=30"
+                "_netdev"
+                "nofail"
+            ];
+        };
+
+        users.groups.media.gid = 2001;
+    };
 }
