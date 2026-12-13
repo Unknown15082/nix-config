@@ -63,7 +63,7 @@
                 home = config.services.forgejo.stateDir;
                 useDefaultShell = true;
             };
-            users.groups.git = {};
+            users.groups.git = { };
 
             settings.homelab.vhosts.git = {
                 port = config.services.forgejo.settings.server.HTTP_PORT;
