@@ -44,6 +44,7 @@
             user-root
             limine
 
+            postgres
             caddy
             caddyTestHost
             caddyAuthHost
@@ -51,6 +52,7 @@
             tinyauth
             crowdsec
             silverbullet
+            forgejo
         ];
 
         home-manager.sharedModules = [
