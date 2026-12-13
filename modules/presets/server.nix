@@ -10,6 +10,7 @@
             firewall
             bbr
             terminfo
+            podman
         ];
 
         boot.loader.timeout = self.lib.mkModified 3;
