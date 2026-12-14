@@ -56,6 +56,7 @@
             forgejo
             paperless
             beszel
+            suwayomi
         ];
 
         home-manager.sharedModules = [
