@@ -13,17 +13,10 @@
             port = 6070;
             domain = "books.${config.settings.homelab.domain}";
 
-            booksDir = "/mnt/media/books";
-
             database = {
                 createLocally = true;
                 passwordFile = config.age.secrets.grimmory-db-pw.path;
             };
-        };
-
-        systemd.services.grimmory = {
-            unitConfig.RequiresMountsFor = [ config.services.grimmory.booksDir ];
-            serviceConfig.SupplementaryGroups = [ "media" ];
         };
 
         settings.homelab.vhosts.books = {
