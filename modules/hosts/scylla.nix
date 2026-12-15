@@ -45,10 +45,8 @@
             user-root
             limine
 
-            postgres
+            databases
             caddy
-            caddyTestHost
-            caddyAuthHost
             pocket-id
             tinyauth
             crowdsec
@@ -56,6 +54,7 @@
             forgejo
             paperless
             beszel
+            grimmory
         ];
 
         home-manager.sharedModules = [
