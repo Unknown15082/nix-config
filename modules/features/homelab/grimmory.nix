@@ -23,8 +23,7 @@
             port = config.services.grimmory.port;
             access = "forwardauth";
             bypass = [
-                "/api/v1/opds*"
-                "/api/koreader*"
+                "/api/*"
             ];
         };
     };
