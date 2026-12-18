@@ -36,6 +36,9 @@
         };
 
         nixpkgs.hostPlatform = "x86_64-linux";
+
+        boot.growPartition = true;
+        fileSystems."/".autoResize = true;
     };
 
     flake.modules.nixos.scylla = {
